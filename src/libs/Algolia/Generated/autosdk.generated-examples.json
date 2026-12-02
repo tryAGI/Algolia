@@ -24,6 +24,17 @@
     },
     {
       "Order": 3,
+      "Title": "Browse for records",
+      "Slug": "browse",
+      "Description": "Retrieves records from an index, up to 1,000 per request.\n\nSearching returns _hits_ (records augmented with highlighting and ranking details).\nBrowsing returns matching records only.\nUse browse to export your indices.\n\n- The Analytics API doesn\u0027t collect data when using \u0060browse\u0060.\n- Records are ranked by attributes and custom ranking.\n- There\u0027s no ranking for typo tolerance, number of matched words, proximity, or geo distance.\n\nBrowse requests automatically apply these settings:\n\n- \u0060advancedSyntax\u0060: \u0060false\u0060\n- \u0060attributesToHighlight\u0060: \u0060[]\u0060\n- \u0060attributesToSnippet\u0060: \u0060[]\u0060\n- \u0060distinct\u0060: \u0060false\u0060\n- \u0060enablePersonalization\u0060: \u0060false\u0060\n- \u0060enableRules\u0060: \u0060false\u0060\n- \u0060facets\u0060: \u0060[]\u0060\n- \u0060getRankingInfo\u0060: \u0060false\u0060\n- \u0060ignorePlurals\u0060: \u0060false\u0060\n- \u0060optionalFilters\u0060: \u0060[]\u0060\n- \u0060typoTolerance\u0060: \u0060true\u0060 or \u0060false\u0060 (\u0060min\u0060 and \u0060strict\u0060 evaluate to \u0060true\u0060)\n\nIf you send these parameters with your browse requests, they\u0027re ignored.",
+      "Language": "http",
+      "Code": "### Browse for records\n# @name browse\nPOST {{host}}/1/indexes/{{indexName}}/browse\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022query\u0022: \u0022myQuery\u0022,\n  \u0022facetFilters\u0022: [\n    \u0022tags:algolia\u0022\n  ]\n}\n\n## Responses\n# 200\n# Description: OK\n# Content-Type: application/json\n# 400\n# Description: Bad request or request arguments.\n# Content-Type: application/json\n# 402\n# Description: This feature is not enabled on your Algolia account.\n# Content-Type: application/json\n# 403\n# Description: Method not allowed with this API key.\n# Content-Type: application/json\n# 404\n# Description: Index not found.\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "browse",
+      "Setup": null
+    },
+    {
+      "Order": 4,
       "Title": "Retrieve log entries",
       "Slug": "getlogs",
       "Description": "The request must be authenticated by an API key with the [\u0060logs\u0060 ACL](https://www.algolia.com/doc/guides/security/api-keys/#access-control-list-acl).\n\n- Logs are held for the last seven days.\n- Up to 1,000 API requests per server are logged.\n- This request counts towards your [operations quota](https://support.algolia.com/hc/articles/17245378392977-How-does-Algolia-count-records-and-operations) but doesn\u0027t appear in the logs itself.",
@@ -34,7 +45,7 @@
       "Setup": "This example assumes \u0060using Algolia;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 4,
+      "Order": 5,
       "Title": "Batch indexing operations on multiple indices",
       "Slug": "multiplebatch",
       "Description": "Adds, updates, or deletes records in multiple indices with a single API request.\n\n- Actions are applied in the order they are specified.\n- Actions are equivalent to the individual API requests of the same name.\n\nThis operation is subject to [indexing rate limits](https://support.algolia.com/hc/articles/4406975251089-Is-there-a-rate-limit-for-indexing-on-Algolia).",
@@ -45,7 +56,7 @@
       "Setup": "This example assumes \u0060using Algolia;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 5,
+      "Order": 6,
       "Title": "Add a new record (with auto-generated object ID)",
       "Slug": "saveobject",
       "Description": "Adds a record to an index or replaces it.\n\n- If the record doesn\u0027t have an object ID, a new record with an auto-generated object ID is added to your index.\n- If a record with the specified object ID exists, the existing record is replaced.\n- If a record with the specified object ID doesn\u0027t exist, a new record is added to your index.\n- If you add a record to an index that doesn\u0027t exist yet, a new index is created.\n\nTo update _some_ attributes of a record, use the [\u0060partial\u0060 operation](https://www.algolia.com/doc/rest-api/search/partial-update-object).\nTo add, update, or replace multiple records, use the [\u0060batch\u0060 operation](https://www.algolia.com/doc/rest-api/search/batch).\n\nThis operation is subject to [indexing rate limits](https://support.algolia.com/hc/articles/4406975251089-Is-there-a-rate-limit-for-indexing-on-Algolia).",
@@ -53,6 +64,50 @@
       "Code": "### Add a new record (with auto-generated object ID)\n# @name saveObject\nPOST {{host}}/1/indexes/{{indexName}}\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022objectID\u0022: \u0022blackTShirt\u0022,\n  \u0022name\u0022: \u0022Black T-shirt\u0022,\n  \u0022color\u0022: \u0022#000000\u0022\n}\n\n## Responses\n# 201\n# Description: Created\n# Content-Type: application/json\n# 400\n# Description: Bad request or request arguments.\n# Content-Type: application/json\n# 402\n# Description: This feature is not enabled on your Algolia account.\n# Content-Type: application/json\n# 403\n# Description: Method not allowed with this API key.\n# Content-Type: application/json\n# 404\n# Description: Index not found.\n# Content-Type: application/json",
       "Format": "http",
       "OperationId": "saveObject",
+      "Setup": null
+    },
+    {
+      "Order": 7,
+      "Title": "Search multiple queries",
+      "Slug": "search",
+      "Description": "Runs multiple search queries against one or more indices in a single API request.\n\nUse cases include:\n\n- Searching different indices, such as products and marketing content.\n- Run multiple queries on the same index with different parameters or filters.\n\nIf you know the expected result type, use the \u0060searchForHits\u0060 or \u0060searchForFacets\u0060 helper to simplify the response format.",
+      "Language": "csharp",
+      "Code": "using var client = new AlgoliaClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::Algolia.SearchRequest\u003E(\n    @\u0022{\n  \u0022\u0022requests\u0022\u0022: [\n    {\n      \u0022\u0022indexName\u0022\u0022: \u0022\u0022theIndexName\u0022\u0022,\n      \u0022\u0022type\u0022\u0022: \u0022\u0022facet\u0022\u0022,\n      \u0022\u0022facet\u0022\u0022: \u0022\u0022theFacet\u0022\u0022,\n      \u0022\u0022facetQuery\u0022\u0022: \u0022\u0022theFacetQuery\u0022\u0022,\n      \u0022\u0022query\u0022\u0022: \u0022\u0022theQuery\u0022\u0022,\n      \u0022\u0022maxFacetHits\u0022\u0022: 50\n    },\n    {\n      \u0022\u0022indexName\u0022\u0022: \u0022\u0022theIndexName\u0022\u0022,\n      \u0022\u0022query\u0022\u0022: \u0022\u0022myQuery\u0022\u0022,\n      \u0022\u0022hitsPerPage\u0022\u0022: 50,\n      \u0022\u0022type\u0022\u0022: \u0022\u0022default\u0022\u0022\n    }\n  ],\n  \u0022\u0022strategy\u0022\u0022: \u0022\u0022stopIfEnoughMatches\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Search.SearchAsync(\n    request: request\n);",
+      "Format": "sdk",
+      "OperationId": "search",
+      "Setup": "This example assumes \u0060using Algolia;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
+    },
+    {
+      "Order": 8,
+      "Title": "Search for facet values",
+      "Slug": "searchforfacetvalues",
+      "Description": "Searches for values of a specified facet attribute.\n\n- By default, facet values are sorted by decreasing count.\n  You can adjust this with the \u0060sortFacetValueBy\u0060 parameter.\n- Searching for facet values doesn\u0027t work if you have **more than 65 searchable facets and searchable attributes combined**.",
+      "Language": "http",
+      "Code": "### Search for facet values\n# @name searchForFacetValues\nPOST {{host}}/1/indexes/{{indexName}}/facets/{{facetName}}/query\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022facetQuery\u0022: \u0022stephen\u0022\n}\n\n## Responses\n# 200\n# Description: OK\n# Content-Type: application/json\n# 400\n# Description: Bad request or request arguments.\n# Content-Type: application/json\n# 402\n# Description: This feature is not enabled on your Algolia account.\n# Content-Type: application/json\n# 403\n# Description: Method not allowed with this API key.\n# Content-Type: application/json\n# 404\n# Description: Index not found.\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "searchForFacetValues",
+      "Setup": null
+    },
+    {
+      "Order": 9,
+      "Title": "Search an index",
+      "Slug": "searchsingleindex",
+      "Description": "Searches a single index and returns matching search results as hits.\n\nThis method lets you retrieve up to 1,000 hits.\nIf you need more, use the [\u0060browse\u0060 operation](https://www.algolia.com/doc/rest-api/search/browse) or increase the \u0060paginatedLimitedTo\u0060 index setting.",
+      "Language": "http",
+      "Code": "### Search an index\n# @name searchSingleIndex\nPOST {{host}}/1/indexes/{{indexName}}/query\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022query\u0022: \u0022myQuery\u0022,\n  \u0022facetFilters\u0022: [\n    \u0022tags:algolia\u0022\n  ]\n}\n\n## Responses\n# 200\n# Description: OK\n# Content-Type: application/json\n# 400\n# Description: Bad request or request arguments.\n# Content-Type: application/json\n# 402\n# Description: This feature is not enabled on your Algolia account.\n# Content-Type: application/json\n# 403\n# Description: Method not allowed with this API key.\n# Content-Type: application/json\n# 404\n# Description: Index not found.\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "searchSingleIndex",
+      "Setup": null
+    },
+    {
+      "Order": 10,
+      "Title": "Update index settings",
+      "Slug": "setsettings",
+      "Description": "Update the specified index settings.\n\nIndex settings that you don\u0027t specify are left unchanged.\nSpecify \u0060null\u0060 to reset a setting to its default value.\n\nFor best performance, update the index settings before you add new records to your index.",
+      "Language": "http",
+      "Code": "### Update index settings\n# @name setSettings\nPUT {{host}}/1/indexes/{{indexName}}/settings?forwardToReplicas={{forwardToReplicas}}\nAuthorization: Bearer {{token}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022searchableAttributes\u0022: [\n    \u0022brand\u0022,\n    \u0022name\u0022,\n    \u0022categories\u0022,\n    \u0022unordered(description)\u0022\n  ],\n  \u0022customRanking\u0022: [\n    \u0022desc(popularity)\u0022\n  ],\n  \u0022attributesForFaceting\u0022: [\n    \u0022searchable(brand)\u0022,\n    \u0022type\u0022,\n    \u0022categories\u0022,\n    \u0022price\u0022\n  ]\n}\n\n## Responses\n# 200\n# Description: OK\n# Content-Type: application/json\n# 400\n# Description: Bad request or request arguments.\n# Content-Type: application/json\n# 402\n# Description: This feature is not enabled on your Algolia account.\n# Content-Type: application/json\n# 403\n# Description: Method not allowed with this API key.\n# Content-Type: application/json\n# 404\n# Description: Index not found.\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "setSettings",
       "Setup": null
     }
   ]
