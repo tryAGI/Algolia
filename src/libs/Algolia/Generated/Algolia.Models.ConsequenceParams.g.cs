@@ -157,6 +157,43 @@ namespace Algolia
         public global::Algolia.SearchParamsAllowReRanking PickSearchAllowReRanking() => SearchAllowReRanking is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'SearchAllowReRanking' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Algolia.SearchParamsDisableNeuralSearch? SearchDisableNeural { get; init; }
+#else
+        public global::Algolia.SearchParamsDisableNeuralSearch? SearchDisableNeural { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(SearchDisableNeural))]
+#endif
+        public bool IsSearchDisableNeural => SearchDisableNeural != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickSearchDisableNeural(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Algolia.SearchParamsDisableNeuralSearch? value)
+        {
+            value = SearchDisableNeural;
+            return IsSearchDisableNeural;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Algolia.SearchParamsDisableNeuralSearch PickSearchDisableNeural() => SearchDisableNeural is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'SearchDisableNeural' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -252,23 +289,49 @@ namespace Algolia
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator ConsequenceParams(global::Algolia.SearchParamsDisableNeuralSearch value) => new ConsequenceParams((global::Algolia.SearchParamsDisableNeuralSearch?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Algolia.SearchParamsDisableNeuralSearch?(ConsequenceParams @this) => @this.SearchDisableNeural;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ConsequenceParams(global::Algolia.SearchParamsDisableNeuralSearch? value)
+        {
+            SearchDisableNeural = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ConsequenceParams FromSearchDisableNeural(global::Algolia.SearchParamsDisableNeuralSearch? value) => new ConsequenceParams(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public ConsequenceParams(
             global::Algolia.BaseSearchParamsWithoutQuery? baseSearchWithoutQuery,
             global::Algolia.IndexSettingsAsSearchParams? indexSettingsAsSearch,
             global::Algolia.Params? @params,
-            global::Algolia.SearchParamsAllowReRanking? searchAllowReRanking
+            global::Algolia.SearchParamsAllowReRanking? searchAllowReRanking,
+            global::Algolia.SearchParamsDisableNeuralSearch? searchDisableNeural
             )
         {
             BaseSearchWithoutQuery = baseSearchWithoutQuery;
             IndexSettingsAsSearch = indexSettingsAsSearch;
             Params = @params;
             SearchAllowReRanking = searchAllowReRanking;
+            SearchDisableNeural = searchDisableNeural;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            SearchDisableNeural as object ??
             SearchAllowReRanking as object ??
             Params as object ??
             IndexSettingsAsSearch as object ??
@@ -282,7 +345,8 @@ namespace Algolia
             BaseSearchWithoutQuery?.ToString() ??
             IndexSettingsAsSearch?.ToString() ??
             Params?.ToString() ??
-            SearchAllowReRanking?.ToString()
+            SearchAllowReRanking?.ToString() ??
+            SearchDisableNeural?.ToString()
             ;
 
         /// <summary>
@@ -290,7 +354,7 @@ namespace Algolia
         /// </summary>
         public bool Validate()
         {
-            return IsBaseSearchWithoutQuery && IsIndexSettingsAsSearch && IsParams && IsSearchAllowReRanking;
+            return IsBaseSearchWithoutQuery && IsIndexSettingsAsSearch && IsParams && IsSearchAllowReRanking && IsSearchDisableNeural;
         }
 
         /// <summary>
@@ -301,6 +365,7 @@ namespace Algolia
             global::System.Func<global::Algolia.IndexSettingsAsSearchParams, TResult>? indexSettingsAsSearch = null,
             global::System.Func<global::Algolia.Params, TResult>? @params = null,
             global::System.Func<global::Algolia.SearchParamsAllowReRanking, TResult>? searchAllowReRanking = null,
+            global::System.Func<global::Algolia.SearchParamsDisableNeuralSearch, TResult>? searchDisableNeural = null,
             bool validate = true)
         {
             if (validate)
@@ -324,6 +389,10 @@ namespace Algolia
             {
                 return searchAllowReRanking(__value3);
             }
+            else if (SearchDisableNeural is { } __value4 && searchDisableNeural != null)
+            {
+                return searchDisableNeural(__value4);
+            }
 
             return default(TResult);
         }
@@ -339,6 +408,8 @@ namespace Algolia
             global::System.Action<global::Algolia.Params>? @params = null,
 
             global::System.Action<global::Algolia.SearchParamsAllowReRanking>? searchAllowReRanking = null,
+
+            global::System.Action<global::Algolia.SearchParamsDisableNeuralSearch>? searchDisableNeural = null,
             bool validate = true)
         {
             if (validate)
@@ -361,6 +432,10 @@ namespace Algolia
             else if (SearchAllowReRanking is { } __value3)
             {
                 searchAllowReRanking?.Invoke(__value3);
+            }
+            else if (SearchDisableNeural is { } __value4)
+            {
+                searchDisableNeural?.Invoke(__value4);
             }
         }
 
@@ -372,6 +447,7 @@ namespace Algolia
             global::System.Action<global::Algolia.IndexSettingsAsSearchParams>? indexSettingsAsSearch = null,
             global::System.Action<global::Algolia.Params>? @params = null,
             global::System.Action<global::Algolia.SearchParamsAllowReRanking>? searchAllowReRanking = null,
+            global::System.Action<global::Algolia.SearchParamsDisableNeuralSearch>? searchDisableNeural = null,
             bool validate = true)
         {
             if (validate)
@@ -394,6 +470,10 @@ namespace Algolia
             else if (SearchAllowReRanking is { } __value3)
             {
                 searchAllowReRanking?.Invoke(__value3);
+            }
+            else if (SearchDisableNeural is { } __value4)
+            {
+                searchDisableNeural?.Invoke(__value4);
             }
         }
 
@@ -412,6 +492,8 @@ namespace Algolia
                 typeof(global::Algolia.Params),
                 SearchAllowReRanking,
                 typeof(global::Algolia.SearchParamsAllowReRanking),
+                SearchDisableNeural,
+                typeof(global::Algolia.SearchParamsDisableNeuralSearch),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -431,7 +513,8 @@ namespace Algolia
                 global::System.Collections.Generic.EqualityComparer<global::Algolia.BaseSearchParamsWithoutQuery?>.Default.Equals(BaseSearchWithoutQuery, other.BaseSearchWithoutQuery) &&
                 global::System.Collections.Generic.EqualityComparer<global::Algolia.IndexSettingsAsSearchParams?>.Default.Equals(IndexSettingsAsSearch, other.IndexSettingsAsSearch) &&
                 global::System.Collections.Generic.EqualityComparer<global::Algolia.Params?>.Default.Equals(Params, other.Params) &&
-                global::System.Collections.Generic.EqualityComparer<global::Algolia.SearchParamsAllowReRanking?>.Default.Equals(SearchAllowReRanking, other.SearchAllowReRanking)
+                global::System.Collections.Generic.EqualityComparer<global::Algolia.SearchParamsAllowReRanking?>.Default.Equals(SearchAllowReRanking, other.SearchAllowReRanking) &&
+                global::System.Collections.Generic.EqualityComparer<global::Algolia.SearchParamsDisableNeuralSearch?>.Default.Equals(SearchDisableNeural, other.SearchDisableNeural)
                 ;
         }
 
