@@ -14,11 +14,16 @@ namespace Algolia
         /// They can be used for filtering search results.<br/>
         /// By default, no attribute is used for faceting.<br/>
         /// Attribute names are case-sensitive.<br/>
+        /// Without a modifier, an attribute works for both filtering and faceting.<br/>
         /// **Modifiers**<br/>
         /// - `filterOnly("ATTRIBUTE")`.<br/>
-        ///   Allows the attribute to be used as a filter but doesn't evaluate the facet values.<br/>
+        ///   Allows filtering only: facet values and counts aren't returned.<br/>
+        ///   Use it for attributes you don't display, such as a user ID.<br/>
+        ///   It also reduces the index size.<br/>
+        ///   Can't be combined with `searchable`.<br/>
         /// - `searchable("ATTRIBUTE")`.<br/>
         ///   Allows searching for facet values.<br/>
+        ///   Can't be combined with `filterOnly`.<br/>
         /// - `afterDistinct("ATTRIBUTE")`.<br/>
         ///   Evaluates the facet count _after_ deduplication with `distinct`.<br/>
         ///   This ensures accurate facet counts.<br/>
@@ -287,11 +292,16 @@ namespace Algolia
         /// They can be used for filtering search results.<br/>
         /// By default, no attribute is used for faceting.<br/>
         /// Attribute names are case-sensitive.<br/>
+        /// Without a modifier, an attribute works for both filtering and faceting.<br/>
         /// **Modifiers**<br/>
         /// - `filterOnly("ATTRIBUTE")`.<br/>
-        ///   Allows the attribute to be used as a filter but doesn't evaluate the facet values.<br/>
+        ///   Allows filtering only: facet values and counts aren't returned.<br/>
+        ///   Use it for attributes you don't display, such as a user ID.<br/>
+        ///   It also reduces the index size.<br/>
+        ///   Can't be combined with `searchable`.<br/>
         /// - `searchable("ATTRIBUTE")`.<br/>
         ///   Allows searching for facet values.<br/>
+        ///   Can't be combined with `filterOnly`.<br/>
         /// - `afterDistinct("ATTRIBUTE")`.<br/>
         ///   Evaluates the facet count _after_ deduplication with `distinct`.<br/>
         ///   This ensures accurate facet counts.<br/>
