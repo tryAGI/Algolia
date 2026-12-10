@@ -193,6 +193,43 @@ namespace Algolia.Recommend
         public global::Algolia.Recommend.LookingSimilarQuery PickLookingSimilar() => LookingSimilar is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'LookingSimilar' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Algolia.Recommend.RecommendedForYouQuery? RecommendedForYou { get; init; }
+#else
+        public global::Algolia.Recommend.RecommendedForYouQuery? RecommendedForYou { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(RecommendedForYou))]
+#endif
+        public bool IsRecommendedForYou => RecommendedForYou != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickRecommendedForYou(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Algolia.Recommend.RecommendedForYouQuery? value)
+        {
+            value = RecommendedForYou;
+            return IsRecommendedForYou;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Algolia.Recommend.RecommendedForYouQuery PickRecommendedForYou() => RecommendedForYou is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'RecommendedForYou' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -311,12 +348,36 @@ namespace Algolia.Recommend
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator RecommendationsRequest(global::Algolia.Recommend.RecommendedForYouQuery value) => new RecommendationsRequest((global::Algolia.Recommend.RecommendedForYouQuery?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Algolia.Recommend.RecommendedForYouQuery?(RecommendationsRequest @this) => @this.RecommendedForYou;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public RecommendationsRequest(global::Algolia.Recommend.RecommendedForYouQuery? value)
+        {
+            RecommendedForYou = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static RecommendationsRequest FromRecommendedForYou(global::Algolia.Recommend.RecommendedForYouQuery? value) => new RecommendationsRequest(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public RecommendationsRequest(
             global::Algolia.Recommend.BoughtTogetherQuery? frequentlyBoughtTogether,
             global::Algolia.Recommend.RelatedQuery? relatedProducts,
             global::Algolia.Recommend.TrendingItemsQuery? trendingItems,
             global::Algolia.Recommend.TrendingFacetsQuery? trendingFacetValues,
-            global::Algolia.Recommend.LookingSimilarQuery? lookingSimilar
+            global::Algolia.Recommend.LookingSimilarQuery? lookingSimilar,
+            global::Algolia.Recommend.RecommendedForYouQuery? recommendedForYou
             )
         {
             FrequentlyBoughtTogether = frequentlyBoughtTogether;
@@ -324,12 +385,14 @@ namespace Algolia.Recommend
             TrendingItems = trendingItems;
             TrendingFacetValues = trendingFacetValues;
             LookingSimilar = lookingSimilar;
+            RecommendedForYou = recommendedForYou;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            RecommendedForYou as object ??
             LookingSimilar as object ??
             TrendingFacetValues as object ??
             TrendingItems as object ??
@@ -345,7 +408,8 @@ namespace Algolia.Recommend
             RelatedProducts?.ToString() ??
             TrendingItems?.ToString() ??
             TrendingFacetValues?.ToString() ??
-            LookingSimilar?.ToString()
+            LookingSimilar?.ToString() ??
+            RecommendedForYou?.ToString()
             ;
 
         /// <summary>
@@ -353,7 +417,7 @@ namespace Algolia.Recommend
         /// </summary>
         public bool Validate()
         {
-            return IsFrequentlyBoughtTogether && !IsRelatedProducts && !IsTrendingItems && !IsTrendingFacetValues && !IsLookingSimilar || !IsFrequentlyBoughtTogether && IsRelatedProducts && !IsTrendingItems && !IsTrendingFacetValues && !IsLookingSimilar || !IsFrequentlyBoughtTogether && !IsRelatedProducts && IsTrendingItems && !IsTrendingFacetValues && !IsLookingSimilar || !IsFrequentlyBoughtTogether && !IsRelatedProducts && !IsTrendingItems && IsTrendingFacetValues && !IsLookingSimilar || !IsFrequentlyBoughtTogether && !IsRelatedProducts && !IsTrendingItems && !IsTrendingFacetValues && IsLookingSimilar;
+            return IsFrequentlyBoughtTogether && !IsRelatedProducts && !IsTrendingItems && !IsTrendingFacetValues && !IsLookingSimilar && !IsRecommendedForYou || !IsFrequentlyBoughtTogether && IsRelatedProducts && !IsTrendingItems && !IsTrendingFacetValues && !IsLookingSimilar && !IsRecommendedForYou || !IsFrequentlyBoughtTogether && !IsRelatedProducts && IsTrendingItems && !IsTrendingFacetValues && !IsLookingSimilar && !IsRecommendedForYou || !IsFrequentlyBoughtTogether && !IsRelatedProducts && !IsTrendingItems && IsTrendingFacetValues && !IsLookingSimilar && !IsRecommendedForYou || !IsFrequentlyBoughtTogether && !IsRelatedProducts && !IsTrendingItems && !IsTrendingFacetValues && IsLookingSimilar && !IsRecommendedForYou || !IsFrequentlyBoughtTogether && !IsRelatedProducts && !IsTrendingItems && !IsTrendingFacetValues && !IsLookingSimilar && IsRecommendedForYou;
         }
 
         /// <summary>
@@ -365,6 +429,7 @@ namespace Algolia.Recommend
             global::System.Func<global::Algolia.Recommend.TrendingItemsQuery?, TResult>? trendingItems = null,
             global::System.Func<global::Algolia.Recommend.TrendingFacetsQuery?, TResult>? trendingFacetValues = null,
             global::System.Func<global::Algolia.Recommend.LookingSimilarQuery?, TResult>? lookingSimilar = null,
+            global::System.Func<global::Algolia.Recommend.RecommendedForYouQuery, TResult>? recommendedForYou = null,
             bool validate = true)
         {
             if (validate)
@@ -392,6 +457,10 @@ namespace Algolia.Recommend
             {
                 return lookingSimilar(__value4);
             }
+            else if (RecommendedForYou is { } __value5 && recommendedForYou != null)
+            {
+                return recommendedForYou(__value5);
+            }
 
             return default(TResult);
         }
@@ -409,6 +478,8 @@ namespace Algolia.Recommend
             global::System.Action<global::Algolia.Recommend.TrendingFacetsQuery?>? trendingFacetValues = null,
 
             global::System.Action<global::Algolia.Recommend.LookingSimilarQuery?>? lookingSimilar = null,
+
+            global::System.Action<global::Algolia.Recommend.RecommendedForYouQuery>? recommendedForYou = null,
             bool validate = true)
         {
             if (validate)
@@ -435,6 +506,10 @@ namespace Algolia.Recommend
             else if (LookingSimilar is { } __value4)
             {
                 lookingSimilar?.Invoke(__value4);
+            }
+            else if (RecommendedForYou is { } __value5)
+            {
+                recommendedForYou?.Invoke(__value5);
             }
         }
 
@@ -447,6 +522,7 @@ namespace Algolia.Recommend
             global::System.Action<global::Algolia.Recommend.TrendingItemsQuery?>? trendingItems = null,
             global::System.Action<global::Algolia.Recommend.TrendingFacetsQuery?>? trendingFacetValues = null,
             global::System.Action<global::Algolia.Recommend.LookingSimilarQuery?>? lookingSimilar = null,
+            global::System.Action<global::Algolia.Recommend.RecommendedForYouQuery>? recommendedForYou = null,
             bool validate = true)
         {
             if (validate)
@@ -473,6 +549,10 @@ namespace Algolia.Recommend
             else if (LookingSimilar is { } __value4)
             {
                 lookingSimilar?.Invoke(__value4);
+            }
+            else if (RecommendedForYou is { } __value5)
+            {
+                recommendedForYou?.Invoke(__value5);
             }
         }
 
@@ -493,6 +573,8 @@ namespace Algolia.Recommend
                 typeof(global::Algolia.Recommend.TrendingFacetsQuery),
                 LookingSimilar,
                 typeof(global::Algolia.Recommend.LookingSimilarQuery),
+                RecommendedForYou,
+                typeof(global::Algolia.Recommend.RecommendedForYouQuery),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -513,7 +595,8 @@ namespace Algolia.Recommend
                 global::System.Collections.Generic.EqualityComparer<global::Algolia.Recommend.RelatedQuery?>.Default.Equals(RelatedProducts, other.RelatedProducts) &&
                 global::System.Collections.Generic.EqualityComparer<global::Algolia.Recommend.TrendingItemsQuery?>.Default.Equals(TrendingItems, other.TrendingItems) &&
                 global::System.Collections.Generic.EqualityComparer<global::Algolia.Recommend.TrendingFacetsQuery?>.Default.Equals(TrendingFacetValues, other.TrendingFacetValues) &&
-                global::System.Collections.Generic.EqualityComparer<global::Algolia.Recommend.LookingSimilarQuery?>.Default.Equals(LookingSimilar, other.LookingSimilar)
+                global::System.Collections.Generic.EqualityComparer<global::Algolia.Recommend.LookingSimilarQuery?>.Default.Equals(LookingSimilar, other.LookingSimilar) &&
+                global::System.Collections.Generic.EqualityComparer<global::Algolia.Recommend.RecommendedForYouQuery?>.Default.Equals(RecommendedForYou, other.RecommendedForYou)
                 ;
         }
 

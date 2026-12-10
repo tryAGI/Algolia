@@ -60,6 +60,16 @@ namespace Algolia
         public string? Filters { get; set; }
 
         /// <summary>
+        /// Rule contexts that stop the condition from matching.<br/>
+        /// If the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches.<br/>
+        /// Requires `context`.<br/>
+        /// Example: [womens_sale]
+        /// </summary>
+        /// <example>[womens_sale]</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("excludeContexts")]
+        public global::System.Collections.Generic.IList<string>? ExcludeContexts { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -100,6 +110,12 @@ namespace Algolia
         /// You can't combine multiple filters with `OR` and you can't use numeric filters.<br/>
         /// Example: genre:comedy
         /// </param>
+        /// <param name="excludeContexts">
+        /// Rule contexts that stop the condition from matching.<br/>
+        /// If the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches.<br/>
+        /// Requires `context`.<br/>
+        /// Example: [womens_sale]
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -108,13 +124,15 @@ namespace Algolia
             global::Algolia.Anchoring? anchoring,
             bool? alternatives,
             string? context,
-            string? filters)
+            string? filters,
+            global::System.Collections.Generic.IList<string>? excludeContexts)
         {
             this.Pattern = pattern;
             this.Anchoring = anchoring;
             this.Alternatives = alternatives;
             this.Context = context;
             this.Filters = filters;
+            this.ExcludeContexts = excludeContexts;
         }
 
         /// <summary>
