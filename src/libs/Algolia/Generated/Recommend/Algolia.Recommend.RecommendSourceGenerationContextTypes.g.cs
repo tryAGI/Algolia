@@ -378,239 +378,251 @@ namespace Algolia.Recommend
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RecommendationsRequest? Type85 { get; set; }
+        public global::Algolia.Recommend.RecommendedForYouModel? Type85 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RedirectRuleIndexMetadata? Type86 { get; set; }
+        public global::Algolia.Recommend.RecommendedForYouQueryParameters? Type86 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RedirectRuleIndexMetadataData? Type87 { get; set; }
+        public global::Algolia.Recommend.RecommendedForYouQuery? Type87 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.BaseSearchResponse? Type88 { get; set; }
+        public global::Algolia.Recommend.RecommendationsRequest? Type88 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.BaseSearchResponseExhaustive? Type89 { get; set; }
+        public global::Algolia.Recommend.RedirectRuleIndexMetadata? Type89 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<object>? Type90 { get; set; }
+        public global::Algolia.Recommend.RedirectRuleIndexMetadataData? Type90 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, int>>? Type91 { get; set; }
+        public global::Algolia.Recommend.BaseSearchResponse? Type91 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, int>? Type92 { get; set; }
+        public global::Algolia.Recommend.BaseSearchResponseExhaustive? Type92 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::Algolia.Recommend.BaseSearchResponseFacetsStats2>? Type93 { get; set; }
+        public global::System.Collections.Generic.IList<object>? Type93 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.BaseSearchResponseFacetsStats2? Type94 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, int>>? Type94 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.BaseSearchResponseRedirect? Type95 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, int>? Type95 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RedirectRuleIndexMetadata>? Type96 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::Algolia.Recommend.BaseSearchResponseFacetsStats2>? Type96 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.SearchPagination? Type97 { get; set; }
+        public global::Algolia.Recommend.BaseSearchResponseFacetsStats2? Type97 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.MatchLevel? Type98 { get; set; }
+        public global::Algolia.Recommend.BaseSearchResponseRedirect? Type98 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.HighlightResultOption? Type99 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RedirectRuleIndexMetadata>? Type99 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::Algolia.Recommend.HighlightResult>? Type100 { get; set; }
+        public global::Algolia.Recommend.SearchPagination? Type100 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.HighlightResult? Type101 { get; set; }
+        public global::Algolia.Recommend.MatchLevel? Type101 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.HighlightResult>? Type102 { get; set; }
+        public global::Algolia.Recommend.HighlightResultOption? Type102 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.SnippetResultOption? Type103 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::Algolia.Recommend.HighlightResult>? Type103 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::Algolia.Recommend.SnippetResult>? Type104 { get; set; }
+        public global::Algolia.Recommend.HighlightResult? Type104 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.SnippetResult? Type105 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.HighlightResult>? Type105 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.SnippetResult>? Type106 { get; set; }
+        public global::Algolia.Recommend.SnippetResultOption? Type106 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.MatchedGeoLocation? Type107 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::Algolia.Recommend.SnippetResult>? Type107 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.Personalization? Type108 { get; set; }
+        public global::Algolia.Recommend.SnippetResult? Type108 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RankingInfo? Type109 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.SnippetResult>? Type109 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RecommendHit? Type110 { get; set; }
+        public global::Algolia.Recommend.MatchedGeoLocation? Type110 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.TrendingFacetHit? Type111 { get; set; }
+        public global::Algolia.Recommend.Personalization? Type111 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RecommendationsHit? Type112 { get; set; }
+        public global::Algolia.Recommend.RankingInfo? Type112 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RecommendationsHits? Type113 { get; set; }
+        public global::Algolia.Recommend.RecommendHit? Type113 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RecommendationsHit>? Type114 { get; set; }
+        public global::Algolia.Recommend.TrendingFacetHit? Type114 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RecommendationsResults? Type115 { get; set; }
+        public global::Algolia.Recommend.RecommendationsHit? Type115 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RecommendModels? Type116 { get; set; }
+        public global::Algolia.Recommend.RecommendationsHits? Type116 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.GlobalRequestScope? Type117 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RecommendationsHit>? Type117 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.FacetRequestScope? Type118 { get; set; }
+        public global::Algolia.Recommend.RecommendationsResults? Type118 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RequestScope? Type119 { get; set; }
+        public global::Algolia.Recommend.RecommendModels? Type119 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.Condition? Type120 { get; set; }
+        public global::Algolia.Recommend.GlobalRequestScope? Type120 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.HideConsequenceObject? Type121 { get; set; }
+        public global::Algolia.Recommend.FacetRequestScope? Type121 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.HideConsequenceObject>? Type122 { get; set; }
+        public global::Algolia.Recommend.RequestScope? Type122 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.PromoteConsequenceObject? Type123 { get; set; }
+        public global::Algolia.Recommend.Condition? Type123 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.PromoteConsequenceObject>? Type124 { get; set; }
+        public global::Algolia.Recommend.HideConsequenceObject? Type124 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.AutoFacetFilter? Type125 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.HideConsequenceObject>? Type125 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.ParamsConsequence? Type126 { get; set; }
+        public global::Algolia.Recommend.PromoteConsequenceObject? Type126 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.AutoFacetFilter>? Type127 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.PromoteConsequenceObject>? Type127 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.Consequence? Type128 { get; set; }
+        public global::Algolia.Recommend.AutoFacetFilter? Type128 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.TimeRange? Type129 { get; set; }
+        public global::Algolia.Recommend.ParamsConsequence? Type129 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RecommendRule? Type130 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.AutoFacetFilter>? Type130 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RecommendRuleMetadata? Type131 { get; set; }
+        public global::Algolia.Recommend.Consequence? Type131 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.TimeRange>? Type132 { get; set; }
+        public global::Algolia.Recommend.TimeRange? Type132 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.TaskStatus? Type133 { get; set; }
+        public global::Algolia.Recommend.RecommendRule? Type133 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.RecommendUpdatedAtResponse? Type134 { get; set; }
+        public global::Algolia.Recommend.RecommendRuleMetadata? Type134 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.GetRecommendationsRequest? Type135 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.TimeRange>? Type135 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RecommendationsRequest>? Type136 { get; set; }
+        public global::Algolia.Recommend.TaskStatus? Type136 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.SearchRecommendRulesRequest? Type137 { get; set; }
+        public global::Algolia.Recommend.RecommendUpdatedAtResponse? Type137 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RecommendRule>? Type138 { get; set; }
+        public global::Algolia.Recommend.GetRecommendationsRequest? Type138 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.GetRecommendationsResponse? Type139 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RecommendationsRequest>? Type139 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RecommendationsResults>? Type140 { get; set; }
+        public global::Algolia.Recommend.SearchRecommendRulesRequest? Type140 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.DeleteRecommendRuleResponse? Type141 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RecommendRule>? Type141 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.GetRecommendStatusResponse? Type142 { get; set; }
+        public global::Algolia.Recommend.GetRecommendationsResponse? Type142 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Algolia.Recommend.SearchRecommendRulesResponse? Type143 { get; set; }
+        public global::System.Collections.Generic.IList<global::Algolia.Recommend.RecommendationsResults>? Type143 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Algolia.Recommend.DeleteRecommendRuleResponse? Type144 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Algolia.Recommend.GetRecommendStatusResponse? Type145 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Algolia.Recommend.SearchRecommendRulesResponse? Type146 { get; set; }
 
         /// <summary>
         ///

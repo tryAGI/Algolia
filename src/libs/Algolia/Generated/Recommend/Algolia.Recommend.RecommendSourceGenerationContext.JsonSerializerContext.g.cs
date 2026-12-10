@@ -71,6 +71,10 @@ namespace Algolia.Recommend
 
             typeof(global::Algolia.Recommend.JsonConverters.LookingSimilarModelNullableJsonConverter),
 
+            typeof(global::Algolia.Recommend.JsonConverters.RecommendedForYouModelJsonConverter),
+
+            typeof(global::Algolia.Recommend.JsonConverters.RecommendedForYouModelNullableJsonConverter),
+
             typeof(global::Algolia.Recommend.JsonConverters.MatchLevelJsonConverter),
 
             typeof(global::Algolia.Recommend.JsonConverters.MatchLevelNullableJsonConverter),
@@ -228,6 +232,9 @@ namespace Algolia.Recommend
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Algolia.Recommend.LookingSimilarModel), TypeInfoPropertyName = "LookingSimilarModel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Algolia.Recommend.LookingSimilar))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Algolia.Recommend.LookingSimilarQuery), TypeInfoPropertyName = "LookingSimilarQuery2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Algolia.Recommend.RecommendedForYouModel), TypeInfoPropertyName = "RecommendedForYouModel2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Algolia.Recommend.RecommendedForYouQueryParameters))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Algolia.Recommend.RecommendedForYouQuery))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Algolia.Recommend.RecommendationsRequest), TypeInfoPropertyName = "RecommendationsRequest2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Algolia.Recommend.RedirectRuleIndexMetadata))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Algolia.Recommend.RedirectRuleIndexMetadataData))]
