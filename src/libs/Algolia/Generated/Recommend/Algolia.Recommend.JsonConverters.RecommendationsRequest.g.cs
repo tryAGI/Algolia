@@ -48,9 +48,12 @@ namespace Algolia.Recommend.JsonConverters
             if (__jsonProps.Contains("queryParameters.analyticsTags")) __score5++;
             if (__jsonProps.Contains("queryParameters.attributesToRetrieve")) __score5++;
             if (__jsonProps.Contains("queryParameters.clickAnalytics")) __score5++;
+            if (__jsonProps.Contains("queryParameters.enableRules")) __score5++;
             if (__jsonProps.Contains("queryParameters.facetFilters")) __score5++;
             if (__jsonProps.Contains("queryParameters.filters")) __score5++;
+            if (__jsonProps.Contains("queryParameters.getRankingInfo")) __score5++;
             if (__jsonProps.Contains("queryParameters.numericFilters")) __score5++;
+            if (__jsonProps.Contains("queryParameters.ruleContexts")) __score5++;
             if (__jsonProps.Contains("queryParameters.tagFilters")) __score5++;
             if (__jsonProps.Contains("queryParameters.userToken")) __score5++;
             if (__jsonProps.Contains("threshold")) __score5++;
