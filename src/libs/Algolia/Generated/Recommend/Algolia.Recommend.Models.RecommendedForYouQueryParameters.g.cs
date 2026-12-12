@@ -122,6 +122,30 @@ namespace Algolia.Recommend
         public global::System.Collections.Generic.IList<string>? AnalyticsTags { get; set; }
 
         /// <summary>
+        /// Whether to enable rules.<br/>
+        /// Default Value: true
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("enableRules")]
+        public bool? EnableRules { get; set; }
+
+        /// <summary>
+        /// Assigns a rule context to the search query.<br/>
+        /// [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context) are strings that you can use to trigger matching rules.<br/>
+        /// Default Value: []<br/>
+        /// Example: [mobile]
+        /// </summary>
+        /// <example>[mobile]</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ruleContexts")]
+        public global::System.Collections.Generic.IList<string>? RuleContexts { get; set; }
+
+        /// <summary>
+        /// Whether the search response should include detailed ranking information.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("getRankingInfo")]
+        public bool? GetRankingInfo { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -206,6 +230,20 @@ namespace Algolia.Recommend
         /// Tags to apply to the query for [segmenting analytics data](https://www.algolia.com/doc/guides/search-analytics/guides/segments).<br/>
         /// Default Value: []
         /// </param>
+        /// <param name="enableRules">
+        /// Whether to enable rules.<br/>
+        /// Default Value: true
+        /// </param>
+        /// <param name="ruleContexts">
+        /// Assigns a rule context to the search query.<br/>
+        /// [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context) are strings that you can use to trigger matching rules.<br/>
+        /// Default Value: []<br/>
+        /// Example: [mobile]
+        /// </param>
+        /// <param name="getRankingInfo">
+        /// Whether the search response should include detailed ranking information.<br/>
+        /// Default Value: false
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -218,7 +256,10 @@ namespace Algolia.Recommend
             global::System.Collections.Generic.IList<string>? attributesToRetrieve,
             bool? analytics,
             bool? clickAnalytics,
-            global::System.Collections.Generic.IList<string>? analyticsTags)
+            global::System.Collections.Generic.IList<string>? analyticsTags,
+            bool? enableRules,
+            global::System.Collections.Generic.IList<string>? ruleContexts,
+            bool? getRankingInfo)
         {
             this.UserToken = userToken ?? throw new global::System.ArgumentNullException(nameof(userToken));
             this.Filters = filters;
@@ -229,6 +270,9 @@ namespace Algolia.Recommend
             this.Analytics = analytics;
             this.ClickAnalytics = clickAnalytics;
             this.AnalyticsTags = analyticsTags;
+            this.EnableRules = enableRules;
+            this.RuleContexts = ruleContexts;
+            this.GetRankingInfo = getRankingInfo;
         }
 
         /// <summary>
